@@ -2,9 +2,13 @@
 
 Los cambios notables de krunner-py-wk (llamado krunner-py-wtk hasta la
 1.0.1). Las versiones publicadas, con sus archivos zip, están en
-[GitHub](https://github.com/nivaca/krunner-py-wk/releases); el código
-está también en [Codeberg](https://codeberg.org/nivaca/krunner-py-wk).
+[GitHub](https://github.com/nivaca/krunner-py-wk/releases).
 Cada entrada conserva el nombre que tenía su versión.
+
+## Sin publicar
+
+- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
+  no se mantiene al día.
 
 ## 1.1 — 2026-11-21
 
