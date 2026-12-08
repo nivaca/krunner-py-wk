@@ -1,12 +1,25 @@
 # Changelog
 
 All notable changes to krunner-py-wk (called krunner-py-wtk up to
-1.0.1). The releases, with their zip files, are on
+1.0.1). The releases, with their files, are on
 [GitHub](https://github.com/nivaca/krunner-py-wk/releases). The entries
 keep the names each version had.
 
-## Unreleased
+## 1.2 — 2026-12-08
 
+- **An RPM package for Fedora**, on Copr (`sudo dnf copr enable
+  nivaca/krunner-py-wk && sudo dnf install krunner-py-wk`, which brings
+  py-wk too), for Fedora 45 and later. It installs for every user the same
+  three files as `install.py`, and uses py-wk in `/usr/share/py-wk`.
+- **Every release signed**: the RPM (inside it and with a detached
+  signature, `.asc`), the ZIP of the source, `SHA256SUMS` and its
+  signature, and the tag, with the key whose public key is in
+  `packaging/RPM-GPG-KEY-krunner-py-wk`. `tools/release.py` makes a
+  release: the tests, the RPM on Copr first, then the signed tag, the
+  release on GitHub and the deposit on Zenodo; `tools/sign_release.py`
+  checks each signature with only the published key.
+- `tools/test.py` runs the tests at once, each file in a process of its
+  own; a test checks that the runner's version is the spec's.
 - Releases are published on GitHub only; the Codeberg repository is no
   longer kept up to date.
 - The licence is in `LICENSE` (it was `LICENCE.txt`).

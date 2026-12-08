@@ -100,5 +100,20 @@ class MatchTests(Offline):
         self.assertIn('rosaceous', answer[0][1])
 
 
+class TestVersion(unittest.TestCase):
+
+    def test_version_is_the_spec(self):
+        # La versión es la del spec, que tools/release.py lee: el runner
+        # (leído como texto, sin D-Bus) debe decir la misma
+        import re
+        with open(os.path.join(HERE, 'packaging', 'krunner-py-wk.spec'),
+                  encoding='utf-8') as f:
+            spec = re.search(r'^Version:\s*(\S+)', f.read(), re.M)[1]
+        with open(os.path.join(HERE, 'krunner_py_wk.py'),
+                  encoding='utf-8') as f:
+            runner = re.search(r"^VERSION = '([^']+)'", f.read(), re.M)[1]
+        self.assertEqual(runner, spec)
+
+
 if __name__ == '__main__':
     unittest.main()

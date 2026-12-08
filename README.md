@@ -51,9 +51,52 @@ next search.
 Installing
 ----------
 
-It needs Python 3.14 or later, py-wk (by default in the folder `py-wk`,
-or `py-wtk` or `py-wkt`, its earlier names, next to this one), and the
-D-Bus bindings of Python, which Fedora KDE usually has already:
+On Fedora, the easiest is the package from
+[Copr](https://copr.fedorainfracloud.org/coprs/nivaca/krunner-py-wk/),
+which brings py-wk (its package, from nivaca/py-wk) and the rest with
+it, and which `dnf upgrade` keeps up to date:
+
+    $ sudo dnf copr enable nivaca/krunner-py-wk
+    $ sudo dnf install krunner-py-wk
+    $ kquitapp6 krunner          # (it starts again when called)
+
+It is built for Fedora 45 and later, as py-wk's package.  It installs the
+runner for every user, in `/usr/share/krunner-py-wk`, with the same three
+files as `install.py` below, in `/usr/share`; it uses py-wk in
+`/usr/share/py-wk`.  If you used `install.py` before, run `python3
+uninstall.py` first, so that your own files do not hide the package's.
+`packaging/build-rpm.sh` builds it from this folder, and
+`packaging/COPR.org` tells how it is published; the version is that of
+`packaging/krunner-py-wk.spec`.
+
+Since 1.2, a release has these files:
+
+    krunner-py-wk-VERSION-1.fc45.noarch.rpm   the package for Fedora, signed
+    krunner-py-wk-VERSION.zip                 the source, for install.py
+    FILE.asc                                  the signature of each file
+    SHA256SUMS, SHA256SUMS.asc                the checksums, and their signature
+    RPM-GPG-KEY-krunner-py-wk                 the key that signs them all
+
+Every file, and the tag of the version, is signed with the author's key,
+fingerprint `8187 0643 CA22 1AF9 0C30 554E BE68 32CD 3599 4948` (a copy
+of the public key is in `packaging/RPM-GPG-KEY-krunner-py-wk`).
+`tools/release.py` checks each signature with the published key before it
+publishes anything.  To check a download, import the key once, then check
+the file's signature and its checksum:
+
+    $ gpg --import RPM-GPG-KEY-krunner-py-wk
+    $ gpg --verify krunner-py-wk-VERSION-1.fc45.noarch.rpm.asc krunner-py-wk-VERSION-1.fc45.noarch.rpm
+    $ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
+
+The RPM carries its signature inside too: after `sudo rpm --import
+RPM-GPG-KEY-krunner-py-wk`, `rpm -K` checks it.  The tag can be checked in
+a clone with `git tag -v vVERSION`.  Every release since 1.2 is also kept
+on Zenodo, with the source and the same signed files.
+
+From a checkout instead, it needs Python 3.14 or later, py-wk (by default
+in the folder `py-wk`, or `py-wtk` or `py-wkt`, its earlier names, next to
+this one), and the D-Bus bindings of Python, which Fedora KDE usually has
+already:
 
     $ sudo dnf install python3-dbus python3-gobject
 
@@ -101,8 +144,11 @@ How it works
 - `settings_dialog.py`: the settings window; `runner_settings.py`: the
   file that keeps them.
 - `install.py`: the three files above; `uninstall.py` removes them.
-- `tests/`: `python3 -m unittest discover -s tests` (no network needed:
-  they use a made-up page).
+- `tests/`: `python3 tools/test.py` runs them all at once, each file in a
+  process of its own (no network needed: they use a made-up page).
+- `packaging/`: the RPM (`build-rpm.sh`, the spec); `tools/release.py`
+  makes a release (Copr first, then the signed tag and GitHub, then
+  Zenodo), with `tools/sign_release.py` and `tools/zenodo.py`.
 
 To see what it does, stop it (`python3 -c 'import install;
 install.stop_runner()'`) and start it by hand, `python3
@@ -115,5 +161,4 @@ GNU General Public License, version 3 or later (see LICENSE), as
 py-wk.  © 2026 Nicolas Vaughan.  The content of the entries comes from
 Wiktionary and its authors, under the licence CC BY-SA 4.0.  The free
 software and content it uses, with their authors and licences, are listed
-in [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md).  (krunner-py-wk has no
-deposit on Zenodo, so it has no DOI.)
+in [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md).

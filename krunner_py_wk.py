@@ -42,7 +42,7 @@ import runner_settings
 if sys.version_info < (3, 14):
     sys.exit('krunner-py-wk needs Python 3.14 or later.')
 
-VERSION = '1.1'
+VERSION = '1.2'
 SERVICE = 'io.github.nivaca.PyWkKRunner'
 PATH = '/runner'
 IFACE = 'org.kde.krunner1'

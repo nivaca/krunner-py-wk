@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=py-wk in KRunner
+Name[es]=py-wk en KRunner
+Comment=Settings of the py-wk runner
+Comment[es]=Ajustes del lanzador de py-wk
+Exec=@PYTHON@ @DATADIR@/settings_dialog.py --py-wk @PY_WK@
+Icon=accessories-dictionary
+Categories=Settings;Utility;

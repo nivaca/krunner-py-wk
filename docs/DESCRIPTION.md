@@ -9,7 +9,7 @@ November 2026; until the version 1.0.1 it was called krunner-py-wtk, as
 py-wk was called py-wtk.  It came after krunner-py-words, which does the
 same for my Latin dictionary, and it follows its design; but Wiktionary is
 on the network, and that changed most of it.  Here I explain how it was
-made, in four stages.
+made, in five stages.
 
 krunner-py-wk is free software, under the GNU General Public License,
 version 3 or later, as py-wk.  It is written in Python, which is under the
@@ -84,19 +84,45 @@ are now published on GitHub alone.  On 8 December the licence moved to
 `LICENSE`, and the free software and the content the runner uses got a
 list of their own, with their authors and licences.
 
+5. A package for Fedora
+-----------------------
+
+The same day, with the version 1.2, the runner got what krunner-py-words
+had had since November: an RPM, built on Copr (`nivaca/krunner-py-wk`)
+with py-wk's own package as a dependency, so that enabling the one
+project enables the other.  The package installs for every user the
+three files that `install.py` writes for one, and the D-Bus service names
+py-wk's folder in `/usr/share`.  Since py-wk's package needs Python 3.15,
+the runner's is built only for Fedora 45 and later.
+
+The spec's `%check` runs the runner's tests with the installed py-wk.
+They look for py-wk next to the runner's folder, so the check puts a
+link there for the time of the tests; the page they use is made for
+them, which matters here, because Copr builds without network.  The
+release tools came from krunner-py-words as they were: every file signed
+and checked with only the published key, Copr first, then the signed tag
+and GitHub, then Zenodo.  A new test checks that the version of the
+runner is the spec's, which the release reads.
+
 Testing
 -------
 
-The program has 19 tests in `tests/`.  They check the reading of a query
+The program has 47 tests in `tests/`.  Of the runner's own, 20, they check the reading of a query
 (the word and the `@` languages), the shortening of long definitions, the
 entries cut from a rendered page (parts of speech, headword lines,
 sub-senses, languages), the suggestions for a missing word, the memory of
 recent queries and that network errors are not remembered, the matches
 the runner gives (and that only the last query of a burst of typing is
-looked up), and the settings file, with its wrong values.  They need no
-network: they use a page made for them.
+looked up), the settings file, with its wrong values, and that the
+version is the spec's.  They need no network: they use a page made for
+them.  The other 27 check the release tools: the signatures (every file
+signed and checked, another key refused, missing files named), what stays
+in `dist/`, and the deposit for Zenodo, with a fake Zenodo and a key made
+for the tests.  `tools/test.py` runs them all at the same time, each file
+in a process of its own, in about six seconds.
 
 Other things were checked by hand: the runner was asked by D-Bus, as
-KRunner asks, and used in KRunner itself.
-The program has 16 files, around 2,300 lines; 1,300 of them are Python,
-970 in the runner itself and the rest in the tests.
+KRunner asks, and used in KRunner itself, and the RPM was built here and
+its contents looked at.  The program has 33 files, around 5,300 lines;
+3,500 of them are Python, 970 in the runner itself and the rest in the
+tests and the release tools.

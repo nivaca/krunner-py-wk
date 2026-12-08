@@ -1,4 +1,4 @@
-# krunner-py-wk 1.1: descripción
+# krunner-py-wk 1.2: descripción
 
 ## Análisis
 
@@ -18,7 +18,7 @@ Cada resultado es una categoría gramatical de una lengua: la palabra, la lengua
 
 ## Implementación
 
-Está escrito en Python 3.14 o posterior, con dbus-python y PyGObject para D-Bus y Tkinter para la ventana de ajustes. El runner tiene unas 970 líneas de Python; con las pruebas, unas 1.300.
+Está escrito en Python 3.14 o posterior, con dbus-python y PyGObject para D-Bus y Tkinter para la ventana de ajustes. El runner tiene unas 970 líneas de Python; con las pruebas y las herramientas de publicación, unas 3.500.
 
 ### Las entradas
 
@@ -32,16 +32,20 @@ Un error de red se muestra como una nota y no se recuerda, para que la consulta 
 
 `install.py` quita los tres archivos de krunner-py-wtk, solo si nombran su servicio, su programa o su carpeta, y detiene el runner viejo; los ajustes viejos pasan una vez a la carpeta nueva.
 
+### Paquete y publicación
+
+Desde la 1.2 hay un RPM, que se compila en Copr con el paquete de py-wk como dependencia; su servicio de D-Bus le da al runner la carpeta `/usr/share/py-wk`. Como el paquete de py-wk pide Python 3.15, el del runner solo se compila para Fedora 45 y posteriores. Las herramientas de publicación son las de krunner-py-words: `tools/release.py` corre las pruebas, hace el RPM firmado y un ZIP del código, firma cada archivo y comprueba cada firma solo con la clave publicada (`tools/sign_release.py`); manda el RPM fuente a Copr y espera su compilación, y solo entonces pone la etiqueta firmada, publica la versión en GitHub y la guarda en Zenodo (`tools/zenodo.py`).
+
 ## Validación
 
-Hay 19 pruebas en `tests/`, con unittest. Revisan la lectura de una consulta (la palabra y las lenguas con `@`), el recorte de las definiciones largas, las entradas sacadas de una página presentada (categorías, líneas del lema, subacepciones, lenguas), las sugerencias para una palabra sin página, la memoria de las consultas recientes y que los errores de red no se recuerden, los resultados del runner (y que de una ráfaga de teclas solo se busque la última consulta) y el archivo de ajustes, con sus valores equivocados. No necesitan la red: usan una página hecha para ellas.
+Hay 47 pruebas en `tests/`, con unittest. Las 20 del runner revisan la lectura de una consulta (la palabra y las lenguas con `@`), el recorte de las definiciones largas, las entradas sacadas de una página presentada (categorías, líneas del lema, subacepciones, lenguas), las sugerencias para una palabra sin página, la memoria de las consultas recientes y que los errores de red no se recuerden, los resultados del runner (y que de una ráfaga de teclas solo se busque la última consulta) el archivo de ajustes, con sus valores equivocados, y que la versión sea la del spec. No necesitan la red: usan una página hecha para ellas. Las otras 27 revisan las herramientas de publicación: las firmas, lo que queda en `dist/` y el depósito para Zenodo, con un Zenodo simulado y una clave hecha para las pruebas. `tools/test.py` las corre a la vez, cada archivo en un proceso propio, en unos seis segundos; el `%check` del RPM corre las del runner con el py-wk instalado.
 
-Se comprobó también a mano: el runner respondió por D-Bus como le pregunta KRunner y se usó en KRunner mismo.
+Se comprobó también a mano: el runner respondió por D-Bus como le pregunta KRunner y se usó en KRunner mismo; el RPM se compiló aquí y se revisó su contenido.
 
 ## Plataforma
 
-Funciona en Linux con KDE Plasma 6, cuyo KRunner admite runners por D-Bus; se usa en Fedora 45. Necesita Python 3.14 o posterior, py-wk (una carpeta con su código, junto a la del runner), python3-dbus y python3-gobject, y python3-tkinter para la ventana de ajustes. Necesita internet para las palabras que no estén en la caché de py-wk.
+Funciona en Linux con KDE Plasma 6, cuyo KRunner admite runners por D-Bus; se usa en Fedora 45. Necesita Python 3.14 o posterior, py-wk (su paquete, del proyecto nivaca/py-wk de Copr, para Fedora 45 y posteriores, o una carpeta con su código, junto a la del runner), python3-dbus y python3-gobject, y python3-tkinter para la ventana de ajustes. Necesita internet para las palabras que no estén en la caché de py-wk.
 
 ## Ambiente
 
-Fue desarrollado en Fedora con KDE Plasma 6 y Python 3.14. El código está en GitHub (https://github.com/nivaca/krunner-py-wk), donde se publican las versiones, cada una con un ZIP del programa. Se instala con `python3 install.py [--py-wk CARPETA]`, que escribe el complemento de KRunner, el servicio `io.github.nivaca.PyWkKRunner` de D-Bus y la entrada del menú, y reinicia KRunner; `python3 uninstall.py` los quita. Los ajustes viven en `~/.config/krunner-py-wk/settings.ini`. No tiene paquete para Fedora ni depósito en Zenodo.
+Fue desarrollado en Fedora con KDE Plasma 6 y Python 3.14. El código está en GitHub (https://github.com/nivaca/krunner-py-wk), donde se publican las versiones: desde la 1.2, el RPM firmado, un ZIP del código, las firmas, `SHA256SUMS` y la clave pública. El RPM se compila en Copr (nivaca/krunner-py-wk), y cada versión desde la 1.2 se guarda en Zenodo. Se instala con `sudo dnf copr enable nivaca/krunner-py-wk` y `sudo dnf install krunner-py-wk`, o, desde el código, con `python3 install.py [--py-wk CARPETA]`, que escribe el complemento de KRunner, el servicio `io.github.nivaca.PyWkKRunner` de D-Bus y la entrada del menú, y reinicia KRunner; `python3 uninstall.py` los quita. Los ajustes viven en `~/.config/krunner-py-wk/settings.ini`. Las pruebas se corren con `python3 tools/test.py`.

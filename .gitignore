@@ -1,4 +1,7 @@
 __pycache__/
 *.pyc
-# Release zips
+# The RPM (packaging/build-rpm.sh), the files of a release
 /build/
+
+# Built packages (the RPM, the ZIP, the source tarball)
+/dist/

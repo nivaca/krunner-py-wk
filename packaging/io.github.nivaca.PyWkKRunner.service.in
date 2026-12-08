@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=io.github.nivaca.PyWkKRunner
+Exec=@PYTHON@ @DATADIR@/krunner_py_wk.py --py-wk @PY_WK@
