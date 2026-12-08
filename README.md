@@ -111,6 +111,9 @@ krunner_py_wk.py`: its errors are written to the terminal.
 Licence
 -------
 
-GNU General Public License, version 3 or later (see LICENCE.txt), as
+GNU General Public License, version 3 or later (see LICENSE), as
 py-wk.  © 2026 Nicolas Vaughan.  The content of the entries comes from
-Wiktionary and its authors, under the licence CC BY-SA 4.0.
+Wiktionary and its authors, under the licence CC BY-SA 4.0.  The free
+software and content it uses, with their authors and licences, are listed
+in [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md).  (krunner-py-wk has no
+deposit on Zenodo, so it has no DOI.)

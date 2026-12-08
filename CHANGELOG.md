@@ -9,6 +9,9 @@ keep the names each version had.
 
 - Releases are published on GitHub only; the Codeberg repository is no
   longer kept up to date.
+- The licence is in `LICENSE` (it was `LICENCE.txt`).
+- `docs/THIRD-PARTY.md` and `docs/TERCEROS_es.md` list the free software
+  and content the runner uses, with their authors and licences.
 
 ## 1.1 — 2026-11-21
 

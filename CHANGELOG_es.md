@@ -9,6 +9,9 @@ Cada entrada conserva el nombre que tenía su versión.
 
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
   no se mantiene al día.
+- La licencia está en `LICENSE` (era `LICENCE.txt`).
+- `docs/THIRD-PARTY.md` y `docs/TERCEROS_es.md` listan el software y el
+  contenido libres que usa el runner, con sus autores y licencias.
 
 ## 1.1 — 2026-11-21
 
