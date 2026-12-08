@@ -12,6 +12,8 @@ Cada entrada conserva el nombre que tenía su versión.
 - La licencia está en `LICENSE` (era `LICENCE.txt`).
 - `docs/THIRD-PARTY.md` y `docs/TERCEROS_es.md` listan el software y el
   contenido libres que usa el runner, con sus autores y licencias.
+- `docs/DESCRIPTION.md` cuenta cómo se hizo el runner, y
+  `docs/DESCRIPCIÓN_es.md` lo describe, en español.
 
 ## 1.1 — 2026-11-21
 

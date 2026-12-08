@@ -12,6 +12,8 @@ keep the names each version had.
 - The licence is in `LICENSE` (it was `LICENCE.txt`).
 - `docs/THIRD-PARTY.md` and `docs/TERCEROS_es.md` list the free software
   and content the runner uses, with their authors and licences.
+- `docs/DESCRIPTION.md` tells how the runner was made, and
+  `docs/DESCRIPCIÓN_es.md` describes it, in Spanish.
 
 ## 1.1 — 2026-11-21
 
