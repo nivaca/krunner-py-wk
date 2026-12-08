@@ -1,7 +1,7 @@
 krunner-py-wk
 =============
 
-Version 1.1.  (Up to 1.0.1 it was called krunner-py-wtk, with the prefix
+Version 1.2.  (Up to 1.0.1 it was called krunner-py-wtk, with the prefix
 `wtk`; see "Installing" to move to it.)
 
 [py-wk](https://github.com/nivaca/py-wk), the English Wiktionary, in
@@ -91,7 +91,9 @@ the file's signature and its checksum:
 The RPM carries its signature inside too: after `sudo rpm --import
 RPM-GPG-KEY-krunner-py-wk`, `rpm -K` checks it.  The tag can be checked in
 a clone with `git tag -v vVERSION`.  Every release since 1.2 is also kept
-on Zenodo, with the source and the same signed files.
+on Zenodo, with the source and the same signed files:
+[10.5281/zenodo.24988124](https://doi.org/10.5281/zenodo.24988124) (this
+DOI always leads to the newest version).
 
 From a checkout instead, it needs Python 3.14 or later, py-wk (by default
 in the folder `py-wk`, or `py-wtk` or `py-wkt`, its earlier names, next to
