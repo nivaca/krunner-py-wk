@@ -160,7 +160,8 @@ Licence
 -------
 
 GNU General Public License, version 3 or later (see LICENSE), as
-py-wk.  © 2026 Nicolas Vaughan.  The content of the entries comes from
+py-wk.  © 2026 Nicolas Vaughan <nicolasvaughan@proton.me>.
+The content of the entries comes from
 Wiktionary and its authors, under the licence CC BY-SA 4.0.  The free
 software and content it uses, with their authors and licences, are listed
 in [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md).
