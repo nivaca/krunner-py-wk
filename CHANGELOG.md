@@ -5,7 +5,7 @@ All notable changes to krunner-py-wk (called krunner-py-wtk up to
 [GitHub](https://github.com/nivaca/krunner-py-wk/releases). The entries
 keep the names each version had.
 
-## Unreleased
+## 1.3 — 2026-12-29
 
 - Enter on an entry whose word begins with a hyphen, such as the suffix
   `-ism`, opens py-wk's window again: the runner (`window_command`) gives

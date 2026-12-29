@@ -13,7 +13,7 @@
 %global py_wk_dir %{_datadir}/py-wk
 
 Name:           krunner-py-wk
-Version:        1.2
+Version:        1.3
 Release:        1%{?dist}
 Summary:        py-wk, the reader of the English Wiktionary, in KRunner
 
@@ -110,6 +110,9 @@ cd -
 %{_datadir}/applications/krunner-py-wk-settings.desktop
 
 %changelog
+* Tue Dec 29 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.3-1
+- A word that begins with a hyphen (a suffix such as -ism) opens py-wk's window
+
 * Tue Dec 08 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.2-1
 - First package: the runner, started by D-Bus, for every user, with the
   py-wk package; its settings in the application menu

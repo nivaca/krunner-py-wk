@@ -1,7 +1,7 @@
 krunner-py-wk
 =============
 
-Version 1.2.  (Up to 1.0.1 it was called krunner-py-wtk, with the prefix
+Version 1.3.  (Up to 1.0.1 it was called krunner-py-wtk, with the prefix
 `wtk`; see "Installing" to move to it.)
 
 [py-wk](https://github.com/nivaca/py-wk), the English Wiktionary, in

@@ -1,4 +1,4 @@
-# krunner-py-wk 1.2: descripción
+# krunner-py-wk 1.3: descripción
 
 ## Análisis
 

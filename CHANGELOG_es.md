@@ -5,7 +5,7 @@ Los cambios notables de krunner-py-wk (llamado krunner-py-wtk hasta la
 [GitHub](https://github.com/nivaca/krunner-py-wk/releases).
 Cada entrada conserva el nombre que tenía su versión.
 
-## Sin publicar
+## 1.3 — 2026-12-29
 
 - Enter sobre una entrada cuya palabra empieza por un guion, como el
   sufijo `-ism`, vuelve a abrir la ventana de py-wk: el lanzador
