@@ -31,7 +31,7 @@ Programas y contenido
 - **Wiktionary** — la Fundación Wikimedia y los autores de Wiktionary;
   <https://en.wiktionary.org>; CC-BY-SA-4.0.  Las entradas que muestra el
   runner vienen de allí, por medio de py-wk; el runner solo las muestra,
-  y la acción «Open on Wiktionary» abre la página.
+  y la acción “Open on Wiktionary” abre la página.
 - **KRunner** — KDE; <https://invent.kde.org/frameworks/krunner>; LGPL.
   El runner implementa la interfaz de D-Bus `org.kde.krunner1` de
   KRunner.

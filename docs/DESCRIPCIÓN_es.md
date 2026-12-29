@@ -22,7 +22,7 @@ Está escrito en Python 3.14 o posterior, con dbus-python y PyGObject para D-Bus
 
 ### Las entradas
 
-El runner pide a py-wk su presentación breve de la entrada y la corta en partes, siguiendo su índice: la línea del lema y las definiciones numeradas. Las subacepciones se pliegan en la acepción a la que pertenecen, como en «inflection of x:». Las definiciones largas se cortan en una palabra entera, con puntos suspensivos.
+El runner pide a py-wk su presentación breve de la entrada y la corta en partes, siguiendo su índice: la línea del lema y las definiciones numeradas. Las subacepciones se pliegan en la acepción a la que pertenecen, como en “inflection of x:”. Las definiciones largas se cortan en una palabra entera, con puntos suspensivos.
 
 ### La red
 
