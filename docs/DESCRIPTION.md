@@ -9,7 +9,7 @@ November 2026; until the version 1.0.1 it was called krunner-py-wtk, as
 py-wk was called py-wtk.  It came after krunner-py-words, which does the
 same for my Latin dictionary, and it follows its design; but Wiktionary is
 on the network, and that changed most of it.  Here I explain how it was
-made, in five stages.
+made, in six stages.
 
 krunner-py-wk is free software, under the GNU General Public License,
 version 3 or later, as py-wk.  It is written in Python, which is under the
@@ -104,18 +104,35 @@ and checked with only the published key, Copr first, then the signed tag
 and GitHub, then Zenodo.  A new test checks that the version of the
 runner is the spec's, which the release reads.
 
+6. A security audit
+-------------------
+
+At the end of 2026 I audited the runner together with py-wk, which it
+uses for everything that comes from Wiktionary.  The runner itself held
+well: KRunner gets every text through `html.escape`, the address it
+opens is always that of the entry on Wiktionary, and `Run` only takes
+the matches of the last answer.  One thing was wrong, though it was a bug
+more than a danger: Enter passed the word to `py-wk-gui` first and its
+options after it, so a word that begins with a hyphen, as the suffixes of
+Wiktionary do (*-ism*, *-ing*), was read as an option, and the window
+did not open.  Now `window_command` puts the options first and the word
+after `--`.  The control characters a page could bring are dropped by
+py-wk itself, when it parses the page, so the runner gets its text
+clean as well.
+
 Testing
 -------
 
-The program has 47 tests in `tests/`.  Of the runner's own, 20, they check the reading of a query
+The program has 51 tests in `tests/`.  Of the runner's own, 22, they check the reading of a query
 (the word and the `@` languages), the shortening of long definitions, the
 entries cut from a rendered page (parts of speech, headword lines,
 sub-senses, languages), the suggestions for a missing word, the memory of
 recent queries and that network errors are not remembered, the matches
 the runner gives (and that only the last query of a burst of typing is
 looked up), the settings file, with its wrong values, and that the
-version is the spec's.  They need no network: they use a page made for
-them.  The other 27 check the release tools: the signatures (every file
+version is the spec's, and that a word beginning with a hyphen reaches
+`py-wk-gui` as a word, not as an option.  They need no network: they use a page made for
+them.  The other 29 check the release tools: the signatures (every file
 signed and checked, another key refused, missing files named), what stays
 in `dist/`, and the deposit for Zenodo, with a fake Zenodo and a key made
 for the tests.  `tools/test.py` runs them all at the same time, each file
@@ -123,6 +140,6 @@ in a process of its own, in about six seconds.
 
 Other things were checked by hand: the runner was asked by D-Bus, as
 KRunner asks, and used in KRunner itself, and the RPM was built here and
-its contents looked at.  The program has 33 files, around 5,300 lines;
-3,500 of them are Python, 970 in the runner itself and the rest in the
+its contents looked at.  The program has 33 files, around 5,600 lines;
+3,700 of them are Python, 975 in the runner itself and the rest in the
 tests and the release tools.

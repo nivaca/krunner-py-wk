@@ -38,9 +38,13 @@ Desde la 1.2 hay un RPM, que se compila en Copr con el paquete de py-wk como dep
 
 ## Validación
 
-Hay 47 pruebas en `tests/`, con unittest. Las 20 del runner revisan la lectura de una consulta (la palabra y las lenguas con `@`), el recorte de las definiciones largas, las entradas sacadas de una página presentada (categorías, líneas del lema, subacepciones, lenguas), las sugerencias para una palabra sin página, la memoria de las consultas recientes y que los errores de red no se recuerden, los resultados del runner (y que de una ráfaga de teclas solo se busque la última consulta) el archivo de ajustes, con sus valores equivocados, y que la versión sea la del spec. No necesitan la red: usan una página hecha para ellas. Las otras 27 revisan las herramientas de publicación: las firmas, lo que queda en `dist/` y el depósito para Zenodo, con un Zenodo simulado y una clave hecha para las pruebas. `tools/test.py` las corre a la vez, cada archivo en un proceso propio, en unos seis segundos; el `%check` del RPM corre las del runner con el py-wk instalado.
+Hay 51 pruebas en `tests/`, con unittest. Las 22 del runner revisan la lectura de una consulta (la palabra y las lenguas con `@`), el recorte de las definiciones largas, las entradas sacadas de una página presentada (categorías, líneas del lema, subacepciones, lenguas), las sugerencias para una palabra sin página, la memoria de las consultas recientes y que los errores de red no se recuerden, los resultados del runner (y que de una ráfaga de teclas solo se busque la última consulta) el archivo de ajustes, con sus valores equivocados, que la versión sea la del spec y que una palabra que empieza por guion llegue a `py-wk-gui` como palabra y no como opción. No necesitan la red: usan una página hecha para ellas. Las otras 29 revisan las herramientas de publicación: las firmas, lo que queda en `dist/` y el depósito para Zenodo, con un Zenodo simulado y una clave hecha para las pruebas. `tools/test.py` las corre a la vez, cada archivo en un proceso propio, en unos seis segundos; el `%check` del RPM corre las del runner con el py-wk instalado.
 
 Se comprobó también a mano: el runner respondió por D-Bus como le pregunta KRunner y se usó en KRunner mismo; el RPM se compiló aquí y se revisó su contenido.
+
+### Auditoría de seguridad
+
+A fines de 2026 se auditó el runner junto con py-wk. KRunner recibe todo texto escapado con `html.escape`, la dirección que se abre es siempre la de la entrada en el Wiktionary y `Run` solo acepta los resultados de la última respuesta. Lo único que falló era más un error que un peligro: Enter le pasaba a `py-wk-gui` la palabra antes que sus opciones, así que un sufijo como *-ism* se leía como opción y la ventana no se abría. Ahora `window_command` pone las opciones primero y la palabra después de `--`. Los caracteres de control que pudiera traer una página los quita py-wk al leerla.
 
 ## Plataforma
 
