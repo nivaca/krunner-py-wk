@@ -100,6 +100,40 @@ class MatchTests(Offline):
         self.assertIn('rosaceous', answer[0][1])
 
 
+@unittest.skipIf(k is None, 'needs python3-dbus and python3-gobject')
+class WindowTests(unittest.TestCase):
+
+    def test_word_after_the_options(self):
+        m = lookup.Match('entry', '-ism', 'English', 'en', 'Suffix')
+        command = k.window_command('/opt/py-wk', m)
+        self.assertEqual(command[1:], ['/opt/py-wk/py-wk-gui', '-l', 'en',
+                                       '--', '-ism'])
+        m = lookup.Match('suggestion', '--size=9999')
+        self.assertEqual(k.window_command('/opt/py-wk', m)[-2:],
+                         ['--', '--size=9999'])
+
+    def test_py_wk_gui_takes_it(self):
+        # (py-wk's own parser, when py-wk is next to this folder)
+        gui = os.path.join(lookup.PY_WK, 'pywk', 'gui.py')
+        if not os.path.isfile(gui):
+            self.skipTest('py-wk is not at hand')
+        lookup.use(lookup.PY_WK)
+        import argparse
+        from unittest import mock
+        from pywk import gui as pywk_gui
+        seen = {}
+
+        def stop(self, args=None, namespace=None):
+            seen['args'] = original(self, args, namespace)
+            raise SystemExit(0)
+        original = argparse.ArgumentParser.parse_args
+        m = lookup.Match('entry', '-ism', 'English', 'en', 'Suffix')
+        with mock.patch.object(argparse.ArgumentParser, 'parse_args', stop):
+            with self.assertRaises(SystemExit):
+                pywk_gui.main(k.window_command(lookup.PY_WK, m)[2:])
+        self.assertEqual(seen['args'].word, ['-ism'])
+
+
 class TestVersion(unittest.TestCase):
 
     def test_version_is_the_spec(self):

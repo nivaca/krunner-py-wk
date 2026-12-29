@@ -7,6 +7,11 @@ keep the names each version had.
 
 ## Unreleased
 
+- Enter on an entry whose word begins with a hyphen, such as the suffix
+  `-ism`, opens py-wk's window again: the runner (`window_command`) gives
+  `py-wk-gui` its options first and the word after `--`, so that the word
+  is never taken for an option (before, the window did not open, with
+  “unrecognized arguments: -ism”). Tests in `tests/test_runner.py`.
 - The Zenodo deposit holds the source of the tag as a `.zip`
   (`krunner-py-wk-VERSION-source.zip`, made by `git archive`), with its
   signature, a signed `SHA256SUMS` and the public key; before, it was a

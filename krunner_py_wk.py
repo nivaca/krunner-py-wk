@@ -123,6 +123,18 @@ def copy_text(text: str) -> None:
             return
 
 
+def window_command(py_wk: str, m: lookup.Match) -> list[str]:
+    """The command that opens py-wk-gui (in PY_WK) at the word of M, in its
+    language."""
+    args = []
+    if m.kind == 'entry' and (m.code or m.language):
+        args += ['-l', m.code or m.language]
+    #  Las opciones primero y luego "--": una palabra como "-ism" (un
+    #  sufijo) no se toma por una opción de py-wk-gui
+    return [sys.executable, os.path.join(py_wk, 'py-wk-gui'), *args, '--',
+            m.word]
+
+
 def properties(**values) -> dbus.Dictionary:
     return dbus.Dictionary({'category': CATEGORY, **values}, signature='sv')
 
@@ -227,12 +239,8 @@ class Runner(dbus.service.Object):
 
     def open_window(self, m: lookup.Match):
         """The window of py-wk, with the word of M (in its language)."""
-        args = [m.word]
-        if m.kind == 'entry' and (m.code or m.language):
-            args += ['-l', m.code or m.language]
-        subprocess.Popen([sys.executable,
-                          os.path.join(self.py_wk, 'py-wk-gui')] + args,
-                         cwd=self.py_wk, start_new_session=True)
+        subprocess.Popen(window_command(self.py_wk, m), cwd=self.py_wk,
+                         start_new_session=True)
 
     def open_settings(self):
         subprocess.Popen([sys.executable,

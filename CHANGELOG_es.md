@@ -7,6 +7,12 @@ Cada entrada conserva el nombre que tenía su versión.
 
 ## Sin publicar
 
+- Enter sobre una entrada cuya palabra empieza por un guion, como el
+  sufijo `-ism`, vuelve a abrir la ventana de py-wk: el lanzador
+  (`window_command`) le da a `py-wk-gui` primero sus opciones y la palabra
+  después de `--`, de modo que nunca se toma por una opción (antes la
+  ventana no se abría: “unrecognized arguments: -ism”). Pruebas en
+  `tests/test_runner.py`.
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`krunner-py-wk-VERSIÓN-source.zip`, hecho con `git archive`), con su
   firma, un `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`.
