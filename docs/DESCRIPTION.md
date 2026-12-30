@@ -123,7 +123,7 @@ clean as well.
 Testing
 -------
 
-The program has 51 tests in `tests/`.  Of the runner's own, 22, they check the reading of a query
+The program has 52 tests in `tests/`.  Of the runner's own, 22, they check the reading of a query
 (the word and the `@` languages), the shortening of long definitions, the
 entries cut from a rendered page (parts of speech, headword lines,
 sub-senses, languages), the suggestions for a missing word, the memory of
@@ -132,9 +132,9 @@ the runner gives (and that only the last query of a burst of typing is
 looked up), the settings file, with its wrong values, and that the
 version is the spec's, and that a word beginning with a hyphen reaches
 `py-wk-gui` as a word, not as an option.  They need no network: they use a page made for
-them.  The other 29 check the release tools: the signatures (every file
+them.  The other 30 check the release tools: the signatures (every file
 signed and checked, another key refused, missing files named), what stays
-in `dist/`, and the deposit for Zenodo, with a fake Zenodo and a key made
+in `dist/` (and that no old package is left in `build/`), and the deposit for Zenodo, with a fake Zenodo and a key made
 for the tests.  `tools/test.py` runs them all at the same time, each file
 in a process of its own, in about six seconds.
 

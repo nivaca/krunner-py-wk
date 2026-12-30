@@ -5,6 +5,13 @@ Los cambios notables de krunner-py-wk (llamado krunner-py-wtk hasta la
 [GitHub](https://github.com/nivaca/krunner-py-wk/releases).
 Cada entrada conserva el nombre que tenía su versión.
 
+## Sin publicar
+
+- `tools/release.py --keep-in-dist`, el último paso de una publicación,
+  borra también los ZIP y los .tar.gz que versiones anteriores dejaron
+  sueltos en `build/` (`OLD_IN_BUILD`): `build/` ya no guarda versiones
+  viejas. `build/rpm/` y `build/release/` no se tocan.
+
 ## 1.3 — 2026-12-29
 
 - Enter sobre una entrada cuya palabra empieza por un guion, como el

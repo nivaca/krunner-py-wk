@@ -117,6 +117,10 @@ def kept() -> tuple[tuple[str, str], ...]:
 #  ZIP), que se borra si queda alguno de antes.
 NOT_KEPT = (f"{NAME}-*-source.tar.gz",)
 
+#  Paquetes que versiones anteriores dejaban sueltos en build/ (también con
+#  el nombre viejo, krunner-py-wtk): build/ no guarda versiones viejas.
+OLD_IN_BUILD = ("*.zip", "*.tar.gz")
+
 COPR_PROJECT = NAME             # (of the copr-cli user, nivaca)
 
 
@@ -432,7 +436,8 @@ def main(argv=None):
 
 def keep_in_dist(root: str = ROOT) -> int:
     """Copies the ZIP of build/release/ to dist/, deleting its older
-    versions there, and the source tarballs dist/ no longer keeps."""
+    versions there, and the source tarballs dist/ no longer keeps; also
+    deletes the packages older releases left at the top of build/."""
     # Copias, no movimientos: la publicación borra build/ después.
     dist = os.path.join(root, "dist")
     os.makedirs(dist, exist_ok=True)
@@ -452,6 +457,12 @@ def keep_in_dist(root: str = ROOT) -> int:
         for old in glob.glob(os.path.join(dist, pattern)):
             os.remove(old)
             print(f"Deleted {os.path.basename(old)} from dist/")
+    # Only the top of build/: build/rpm/ and build/release/ are left alone
+    for pattern in OLD_IN_BUILD:
+        for old in glob.glob(os.path.join(root, "build", pattern)):
+            if os.path.isfile(old):
+                os.remove(old)
+                print(f"Deleted {os.path.basename(old)} from build/")
     return 0
 
 
