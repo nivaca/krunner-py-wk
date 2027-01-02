@@ -9,7 +9,7 @@ Cada entrada conserva el nombre que tenía su versión.
 
 ## 1.3.1 — 2027-01-01
 
-- La documentación, revisada en español y en inglés: redacción más llana y
+- La documentación, revisada en español y en inglés: redacción más sucinta y
   algunas erratas.
 - `tools/release.py --keep-in-dist`, el último paso de una publicación,
   borra también los ZIP y los .tar.gz que versiones anteriores dejaron
