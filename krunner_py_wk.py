@@ -42,11 +42,11 @@ import runner_settings
 if sys.version_info < (3, 14):
     sys.exit('krunner-py-wk needs Python 3.14 or later.')
 
-VERSION = '1.3'
+VERSION = '1.3.1'
 SERVICE = 'io.github.nivaca.PyWkKRunner'
 PATH = '/runner'
 IFACE = 'org.kde.krunner1'
-#  What starts a query, as usual (the settings can change it): wk rosa
+#  What starts a query, by default (the settings can change it): wk rosa
 PREFIX = runner_settings.PREFIX
 CATEGORY = 'py-wk'
 #  KRunner's types of match (KRunner::QueryMatch::CategoryRelevance)
