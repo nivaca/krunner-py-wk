@@ -7,6 +7,10 @@ keep the names each version had.
 
 ## Unreleased
 
+## 1.3.1 — 2027-01-01
+
+- The documentation was revised, in English and in Spanish: plainer wording,
+  and “by default” where it said “as usual”.
 - `tools/release.py --keep-in-dist`, the last step of a release, also
   deletes the ZIPs and tarballs that older releases left at the top of
   `build/` (`OLD_IN_BUILD`), so that `build/` keeps no old versions;

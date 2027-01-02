@@ -1,7 +1,7 @@
 krunner-py-wk
 =============
 
-Version 1.3.  (Up to 1.0.1 it was called krunner-py-wtk, with the prefix
+Version 1.3.1.  (Up to 1.0.1 it was called krunner-py-wtk, with the prefix
 `wtk`; see "Installing" to move to it.)
 
 [py-wk](https://github.com/nivaca/py-wk), the English Wiktionary, in
@@ -37,13 +37,11 @@ settings", that opens a small window with the settings of the runner
 itself.  So do "py-wk in KRunner" in the application menu, the Settings
 action of each match, and `python3 settings_dialog.py`:
 
-- the prefix that starts a search (`wk` as usual): a word, without
-  spaces;
+- the prefix that starts a search (`wk` by default): a word, without spaces;
 - the languages shown: as in py-wk, or others for KRunner only (codes
   or names, separated by commas, or `all`); `@` in a query overrides them;
-- how many results to show, at most (12 as usual);
-- how many definitions each match shows (3 as usual; Copy takes them
-  all).
+- how many results to show, at most (12 by default);
+- how many definitions each match shows (3 by default; Copy takes them all).
 
 They are kept in `~/.config/krunner-py-wk/settings.ini`, and seen at the
 next search.
@@ -95,10 +93,10 @@ on Zenodo, with the source and the same signed files:
 [10.5281/zenodo.24988124](https://doi.org/10.5281/zenodo.24988124) (this
 DOI always leads to the newest version).
 
-From a checkout instead, it needs Python 3.14 or later, py-wk (by default
-in the folder `py-wk`, or `py-wtk` or `py-wkt`, its earlier names, next to
-this one), and the D-Bus bindings of Python, which Fedora KDE usually has
-already:
+To run it from a clone instead, it needs Python 3.14 or later, py-wk (by
+default in the folder `py-wk`, or `py-wtk` or `py-wkt`, its earlier names,
+next to this one), and the D-Bus bindings of Python, which Fedora KDE
+usually has already:
 
     $ sudo dnf install python3-dbus python3-gobject
 
@@ -125,13 +123,13 @@ left as they are.  After changing the program or moving py-wk, run
 `install.py` again (it also stops the running runner).  The runner can be
 turned off in System Settings > Search > KRunner.
 
-Coming from krunner-py-wtk (1.0.1 or earlier): run `python3 install.py`
-in this folder.  It removes the three files that krunner-py-wtk wrote,
-stops that runner, and writes its own.  The settings in
-`~/.config/krunner-py-wtk/settings.ini` move to
-`~/.config/krunner-py-wk/` the first time the runner reads them; a prefix
-you had chosen is kept, but if it was the usual `wtk` (left as it was, or
-saved in the file), type `wk` now, or set the prefix again.
+Coming from krunner-py-wtk (1.0.1 or earlier): run `python3 install.py` in
+this folder.  It removes the three files that krunner-py-wtk wrote, stops
+that runner, and writes its own.  The settings in
+`~/.config/krunner-py-wtk/settings.ini` move to `~/.config/krunner-py-wk/`
+the first time the runner reads them; a prefix you had chosen is kept, but
+if it was the default one, `wtk` (left as it was, or saved in the file),
+type `wk` now, or set the prefix again.
 
 How it works
 ------------
@@ -159,9 +157,8 @@ krunner_py_wk.py`: its errors are written to the terminal.
 Licence
 -------
 
-GNU General Public License, version 3 or later (see LICENSE), as
-py-wk.  © 2026 Nicolas Vaughan <nicolasvaughan@proton.me>.
-The content of the entries comes from
-Wiktionary and its authors, under the licence CC BY-SA 4.0.  The free
-software and content it uses, with their authors and licences, are listed
-in [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md).
+GNU General Public License, version 3 or later (see LICENSE), as py-wk.  ©
+2026 Nicolas Vaughan <nicolasvaughan@proton.me>.  The content of the entries
+comes from Wiktionary and its authors, under the licence CC BY-SA 4.0.  The
+free software and content it uses, with their authors and licences, are
+listed in [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md).

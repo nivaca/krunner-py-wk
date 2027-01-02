@@ -7,6 +7,10 @@ Cada entrada conserva el nombre que tenía su versión.
 
 ## Sin publicar
 
+## 1.3.1 — 2027-01-01
+
+- La documentación, revisada en español y en inglés: redacción más llana y
+  algunas erratas.
 - `tools/release.py --keep-in-dist`, el último paso de una publicación,
   borra también los ZIP y los .tar.gz que versiones anteriores dejaron
   sueltos en `build/` (`OLD_IN_BUILD`): `build/` ya no guarda versiones

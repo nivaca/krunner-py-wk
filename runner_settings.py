@@ -19,10 +19,10 @@ import os
 from dataclasses import dataclass
 
 SECTION = 'runner'
-PREFIX = 'wk'                  # (as usual)
-RESULTS = 12                    # (as usual)
+PREFIX = 'wk'                  # (by default)
+RESULTS = 12                    # (by default)
 MOST_RESULTS = 50
-DEFINITIONS = 3                 # (as usual)
+DEFINITIONS = 3                 # (by default)
 MOST_DEFINITIONS = 10
 
 

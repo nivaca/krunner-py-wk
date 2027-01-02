@@ -155,7 +155,7 @@ def entries(rendered_lines: list[str], toc, word: str, language,
 class Lookup:
     """The matches of queries.  `use` must be called first.  CLIENT makes
     the client of Wiktionary, and SUGGEST(word, limit) gives the titles that
-    begin like a word (both from py-wk, as usual; the tests give others)."""
+    begin like a word (both from py-wk, by default; the tests give others)."""
 
     def __init__(self, client=None, suggest=None):
         from pywk.api import suggestions

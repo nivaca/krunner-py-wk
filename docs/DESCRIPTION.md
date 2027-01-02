@@ -1,15 +1,14 @@
 How krunner-py-wk was made
 ==========================
 
-krunner-py-wk puts py-wk, my reader of the English Wiktionary, in
-KRunner, the launcher of KDE Plasma 6: one types `wk` and a word, and
-its entries appear, one for each part of speech of each language, with
-the headword line and the first definitions.  Nicolas Vaughan made it in
-November 2026; until the version 1.0.1 it was called krunner-py-wtk, as
-py-wk was called py-wtk.  It came after krunner-py-words, which does the
-same for my Latin dictionary, and it follows its design; but Wiktionary is
-on the network, and that changed most of it.  Here I explain how it was
-made, in six stages.
+krunner-py-wk puts py-wk, my reader of the English Wiktionary, in KRunner,
+the launcher of KDE Plasma 6: one types `wk` and a word, and its entries
+appear, one for each part of speech of each language, with the headword line
+and the first definitions.  Nicolas Vaughan made it in November 2026; until
+version 1.0.1 it was called krunner-py-wtk, as py-wk was called py-wtk.  It
+came after krunner-py-words, which does the same for my Latin dictionary,
+and it follows its design; but Wiktionary is on the network, and that
+changed most of it.  Here I explain how it was made, in six stages.
 
 krunner-py-wk is free software, under the GNU General Public License,
 version 3 or later, as py-wk.  It is written in Python, which is under the
@@ -67,14 +66,13 @@ service and the entry of the settings in the menu.
 3. A new name
 -------------
 
-When py-wtk became py-wk, the runner followed, in the version 1.1 (21
-November): its program, its D-Bus service, its plugin, its settings and
-its prefix (`wtk` became `wk`).  A rename leaves things behind on the
-machines where the old version was installed, so `install.py` removes the
-three files of krunner-py-wtk, but only if they name its service, program
-or folder, and stops the old runner; the old settings move once to the
-new folder.  The runner also finds py-wk in a folder with any of its
-earlier names.
+When py-wtk became py-wk, the runner followed, in version 1.1 (21 November):
+its program, its D-Bus service, its plugin, its settings and its prefix
+(`wtk` became `wk`).  A rename leaves things behind on the machines where
+the old version was installed, so `install.py` removes the three files of
+krunner-py-wtk, but only if they name its service, program or folder, and
+stops the old runner; the old settings move once to the new folder.  The
+runner also finds py-wk in a folder with any of its earlier names.
 
 4. GitHub alone, and the licences
 ---------------------------------
@@ -87,13 +85,13 @@ list of their own, with their authors and licences.
 5. A package for Fedora
 -----------------------
 
-The same day, with the version 1.2, the runner got what krunner-py-words
-had had since November: an RPM, built on Copr (`nivaca/krunner-py-wk`)
-with py-wk's own package as a dependency, so that enabling the one
-project enables the other.  The package installs for every user the
-three files that `install.py` writes for one, and the D-Bus service names
-py-wk's folder in `/usr/share`.  Since py-wk's package needs Python 3.15,
-the runner's is built only for Fedora 45 and later.
+The same day, with version 1.2, the runner got what krunner-py-words had had
+since November: an RPM, built on Copr (`nivaca/krunner-py-wk`) with py-wk's
+own package as a dependency, so that enabling the one project enables the
+other.  The package installs for every user the three files that
+`install.py` writes for one, and the D-Bus service names py-wk's folder in
+`/usr/share`.  Since py-wk's package needs Python 3.15, the runner's is
+built only for Fedora 45 and later.
 
 The spec's `%check` runs the runner's tests with the installed py-wk.
 They look for py-wk next to the runner's folder, so the check puts a
@@ -107,36 +105,36 @@ runner is the spec's, which the release reads.
 6. A security audit
 -------------------
 
-At the end of 2026 I audited the runner together with py-wk, which it
-uses for everything that comes from Wiktionary.  The runner itself held
-well: KRunner gets every text through `html.escape`, the address it
-opens is always that of the entry on Wiktionary, and `Run` only takes
-the matches of the last answer.  One thing was wrong, though it was a bug
-more than a danger: Enter passed the word to `py-wk-gui` first and its
-options after it, so a word that begins with a hyphen, as the suffixes of
-Wiktionary do (*-ism*, *-ing*), was read as an option, and the window
-did not open.  Now `window_command` puts the options first and the word
-after `--`.  The control characters a page could bring are dropped by
-py-wk itself, when it parses the page, so the runner gets its text
-clean as well.
+At the end of 2026 I audited the runner together with py-wk, which it uses
+for everything that comes from Wiktionary.  The runner itself held well:
+KRunner gets every text through `html.escape`, the address it opens is
+always that of the entry on Wiktionary, and `Run` only takes the matches of
+the last answer.  One thing was wrong, though it was a bug more than a
+danger: Enter passed the word to `py-wk-gui` first and its options after it,
+so a word that begins with a hyphen, as the suffixes of Wiktionary do
+(*-ism*, *-ing*), was read as an option, and the window did not open.  Now
+`window_command` puts the options first and the word after `--`.  The
+control characters a page could bring are dropped by py-wk itself, when it
+parses the page, so the runner too gets its text clean.
 
 Testing
 -------
 
-The program has 52 tests in `tests/`.  Of the runner's own, 22, they check the reading of a query
-(the word and the `@` languages), the shortening of long definitions, the
-entries cut from a rendered page (parts of speech, headword lines,
-sub-senses, languages), the suggestions for a missing word, the memory of
-recent queries and that network errors are not remembered, the matches
-the runner gives (and that only the last query of a burst of typing is
-looked up), the settings file, with its wrong values, and that the
+The program has 52 tests in `tests/`.  The 22 of the runner itself check the
+reading of a query (the word and the `@` languages), the shortening of long
+definitions, the entries cut from a rendered page (parts of speech, headword
+lines, sub-senses, languages), the suggestions for a missing word, the
+memory of recent queries and that network errors are not remembered, the
+matches the runner gives (and that only the last query of a burst of typing
+is looked up), the settings file, with its wrong values, and that the
 version is the spec's, and that a word beginning with a hyphen reaches
-`py-wk-gui` as a word, not as an option.  They need no network: they use a page made for
-them.  The other 30 check the release tools: the signatures (every file
-signed and checked, another key refused, missing files named), what stays
-in `dist/` (and that no old package is left in `build/`), and the deposit for Zenodo, with a fake Zenodo and a key made
-for the tests.  `tools/test.py` runs them all at the same time, each file
-in a process of its own, in about six seconds.
+`py-wk-gui` as a word, not as an option.  They need no network: they use a
+page made for them.  The other 30 check the release tools: the signatures
+(every file signed and checked, another key refused, missing files named),
+what stays in `dist/` (and that no old package is left in `build/`), and the
+deposit for Zenodo, with a fake Zenodo and a key made for the tests.
+`tools/test.py` runs them all at the same time, each file in a process of
+its own, in about six seconds.
 
 Other things were checked by hand: the runner was asked by D-Bus, as
 KRunner asks, and used in KRunner itself, and the RPM was built here and
